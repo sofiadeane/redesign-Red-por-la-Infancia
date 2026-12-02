@@ -138,7 +138,7 @@ export const defineItems = [
       if: "el sitio tiene un selector de idioma visible, las páginas institucionales están en inglés y hay un resumen descargable y un contacto para alianzas",
       then: "Maya va a entender el trabajo de la fundación en menos de cinco minutos y va a poder proponer una alianza",
       metric:
-        "Visitas a la versión en inglés, escaneos del QR, descargas del kit institucional y contactos internacionales durante y después de la conferencia de Manila (noviembre), comparados con la conferencia anterior",
+        "Visitas a la versión en inglés, escaneos del QR, descargas del kit institucional y contactos internacionales durante y después de cada conferencia, comparados con la conferencia anterior",
     },
     valueProposition: "Sitio en inglés, con resumen institucional y contacto para alianzas",
   },

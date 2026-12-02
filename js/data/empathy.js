@@ -284,7 +284,7 @@ export const empathyMaps = [
   {
     persona: "maya",
     scenario:
-      "Escucha a Red por la Infancia en un panel sobre INSPIRE en Manila y escanea el QR de la presentación.",
+      "Escucha a Red por la Infancia en un panel sobre INSPIRE en una conferencia internacional y escanea el QR de la presentación.",
     says: [
       "“Quiero entender qué hacen y cómo, pero el sitio está solo en español.”",
       "“¿Tienen un resumen en inglés para compartir con mi equipo?”",

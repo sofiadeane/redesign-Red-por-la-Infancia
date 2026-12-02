@@ -1,11 +1,10 @@
 /**
- * Cierre del proceso: las etapas que faltan y la fecha de entrega, desde los datos de etapas.
+ * Cierre del proceso: las etapas que faltan, desde los datos de etapas.
  */
 import { $, escapeHtml } from "../utils/dom.js";
-import { stages, deadline } from "../data/stages.js";
+import { stages } from "../data/stages.js";
 
 export function initClosing() {
-  $("#deadline").textContent = deadline;
   $("#aheadList").innerHTML = stages
     .filter((stage) => stage.state === "next")
     .map(

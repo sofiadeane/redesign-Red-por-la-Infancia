@@ -3,7 +3,7 @@
  * Página de resumen: estado del proyecto, acceso a las etapas y comparador antes / concepto.
  */
 import { $, escapeHtml } from "./utils/dom.js";
-import { stages, STATE_LABELS } from "./data/stages.js";
+import { stages, STATE_LABELS, paused } from "./data/stages.js";
 import { initSite } from "./modules/site.js";
 import { initReveal } from "./modules/reveal.js";
 import { prefersReducedMotion } from "./config.js";
@@ -13,7 +13,7 @@ function initStatus() {
   const index = stages.findIndex((stage) => stage.state === "current");
   const current = stages[index];
   $("#heroStatus").textContent = current
-    ? `Etapa ${index + 1} de ${stages.length} · ${current.name} en curso`
+    ? `Etapa ${index + 1} de ${stages.length} · ${current.name} ${paused ? "en pausa" : "en curso"}`
     : "Proyecto completo";
 }
 

@@ -55,5 +55,5 @@ export const stages = [
 
 export const STATE_LABELS = { done: "Completa", current: "En curso", next: "Próximamente" };
 
-/** Fecha de entrega: Conferencia Mundial de Manila. */
-export const deadline = "14 de noviembre de 2026";
+/** El proyecto está en pausa hasta cerrar la recolección de datos, el análisis y las entrevistas. */
+export const paused = true;

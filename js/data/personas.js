@@ -319,9 +319,9 @@ export const personas = [
     family: "Vive con su pareja en Manila",
     device: "Celular durante la conferencia; notebook para el seguimiento",
     arrives:
-      "Escanea el QR de una presentación de Red por la Infancia en la Conferencia Mundial de Manila (noviembre 2026)",
+      "Escanea el QR de una presentación de Red por la Infancia en una conferencia internacional",
     context:
-      "En la conferencia de Manila de noviembre escucha a Red por la Infancia en un panel sobre INSPIRE y quiere evaluar una alianza. No habla español: necesita entender rápido quiénes son, qué hacen, con qué evidencia y a quién escribir, antes de recomendarlos a su organización.",
+      "En una conferencia internacional escucha a Red por la Infancia en un panel sobre INSPIRE y quiere evaluar una alianza. No habla español: necesita entender rápido quiénes son, qué hacen, con qué evidencia y a quién escribir, antes de recomendarlos a su organización.",
     bio: "Coordina programas de protección infantil en una red que trabaja en varios países del sudeste asiático. Viaja a conferencias para identificar organizaciones aliadas y después arma recomendaciones para su equipo. Habla inglés y tagalo; no lee español.",
     motivations: [
       { label: "Contenido en inglés", value: 100 },
@@ -346,8 +346,8 @@ export const personas = [
     ],
     needs:
       "Selector de idioma visible, páginas clave con la traducción revisada por una persona, un resumen institucional descargable en inglés y un contacto para alianzas.",
-    pages: "¿Quiénes Somos?, INSPIRE, Conferencia Mundial Manila, Evidencia, Contacto",
-    ga: "El 31% de los usuarios está fuera de Argentina e inglés es el 2º idioma del navegador. La página de la Conferencia Mundial de Manila tiene la interacción más alta del sitio (2,18 vistas por usuario y 58 s), e INSPIRE · Manila 2026 creció 54% en una semana.",
+    pages: "¿Quiénes Somos?, INSPIRE, Conferencias, Evidencia, Contacto",
+    ga: "El 31% de los usuarios está fuera de Argentina e inglés es el 2º idioma del navegador. La página de una conferencia internacional tiene la interacción más alta del sitio (2,18 vistas por usuario y 58 s), y la de INSPIRE creció 54% en una semana.",
   },
   {
     id: "valeria",

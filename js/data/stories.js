@@ -251,7 +251,7 @@ export const stories = [
       "Cada página indica su idioma (hreflang) para que Google muestre la versión correcta",
     ],
     evidence:
-      "la página de la Conferencia Mundial de Manila tiene la interacción más alta del sitio (2,18 vistas por usuario).",
+      "la página de una conferencia internacional tiene la interacción más alta del sitio (2,18 vistas por usuario).",
   },
   {
     id: "US-23",
@@ -261,10 +261,10 @@ export const stories = [
     criteria: [
       'Hay una página "Who we are" con misión, programas, alianzas e impacto en números',
       "Se puede descargar como PDF de una o dos páginas",
-      "Está lista antes de la conferencia de Manila y el QR de las presentaciones lleva ahí",
+      "El QR de las presentaciones en conferencias lleva ahí",
     ],
     evidence:
-      "es lo más rápido de tener listo antes de la conferencia de Manila de noviembre, mientras se traduce el resto del sitio.",
+      "es lo más rápido de tener listo mientras se traduce el resto del sitio.",
   },
   {
     id: "US-24",
