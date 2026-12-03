@@ -7,7 +7,7 @@
 }
 .hero--split .hero__inner {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(32px, 5vw, 72px);
   align-items: center;
 }
@@ -66,13 +66,31 @@
 .ba {
   margin: 0;
   justify-self: center;
-  width: min(340px, 100%);
+  width: 100%;
+}
+/* Ventana de navegador: barra superior + área de contenido */
+.ba__chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--soft);
+}
+.ba__chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line);
 }
 .ba__frame {
   position: relative;
-  aspect-ratio: 390 / 688;
-  border: 8px solid var(--ink);
-  border-radius: 38px;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
   overflow: hidden;
   background: #fff;
   box-shadow: var(--shadow-lg);
@@ -83,21 +101,17 @@
   outline: 3px solid var(--purple);
   outline-offset: 4px;
 }
-.ba__before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-}
+/* Las capturas siempre ocupan el 100% del ancho; lo que sobra abajo se recorta */
+.ba__before,
 .ba__after {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
+  max-width: none;
+  height: auto;
+}
+.ba__after {
   clip-path: inset(0 0 0 var(--pos));
 }
 .ba__handle {
