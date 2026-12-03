@@ -19,7 +19,9 @@ function initStatus() {
 
 function stageCardTemplate(stage) {
   const isOpen = stage.state !== "next";
-  const link = isOpen ? `<a class="tl__link" href="proceso.html#${stage.id}">Ver la etapa →</a>` : "";
+  const link = isOpen
+    ? `<a class="tl__link" href="proceso.html#${stage.anchor ?? stage.id}">Ver la etapa →</a>`
+    : "";
   return `
     <li class="tl card${isOpen ? " tl--done" : ""}${stage.state === "current" ? " tl--current" : ""}" style="--c:${stage.color}">
       <span class="tl__n">${stage.num}</span>

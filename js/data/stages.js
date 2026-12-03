@@ -31,7 +31,7 @@ export const stages = [
     id: "ideate",
     num: "03",
     name: "Ideate",
-    state: "current",
+    state: "done",
     color: "var(--yellow)",
     items: ["Goal statement", "Competitive audit de 18 organizaciones", "Implicancias de diseño"],
   },
@@ -39,9 +39,15 @@ export const stages = [
     id: "prototype",
     num: "04",
     name: "Prototype",
-    state: "next",
+    state: "current",
     color: "var(--mint)",
-    items: ["Bocetos y wireframes mobile-first", "Prototipo en Figma"],
+    /** Todavía no tiene sección propia: lleva al bloque "Lo que viene". */
+    anchor: "lo-que-viene",
+    items: [
+      "Cierre de entrevistas y datos",
+      "Redacción de contenidos validados",
+      "Wireframes y proof of concept lo-fi",
+    ],
   },
   {
     id: "test",
@@ -55,5 +61,8 @@ export const stages = [
 
 export const STATE_LABELS = { done: "Completa", current: "En curso", next: "Próximamente" };
 
-/** El proyecto está en pausa hasta cerrar la recolección de datos, el análisis y las entrevistas. */
-export const paused = true;
+/**
+ * Las pantallas esperan a los contenidos: cada texto se valida con expertos, lleva citas
+ * y se evalúa por el valor que aporta antes de diseñarse.
+ */
+export const paused = false;
