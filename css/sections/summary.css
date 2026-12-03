@@ -60,8 +60,10 @@
   background: linear-gradient(135deg, #fff, #fbf7ff);
 }
 .summary__challenge .challenge__quote {
-  max-width: 30ch;
+  /* Ocupa todo el ancho de la tarjeta; balance reparte las líneas parejas */
+  max-width: none;
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(26px, 3.2vw, 40px);
 }
 .summary__label {
