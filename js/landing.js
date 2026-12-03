@@ -45,6 +45,18 @@ function initBeforeAfter() {
     set(range.value);
   });
 
+  // "Hoy" muestra solo la home actual y "Concepto" solo el rediseño, con una transición corta.
+  figure.querySelectorAll("[data-ba-show]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const value = Number(button.dataset.baShow);
+      figure.classList.remove("is-hinting");
+      figure.classList.add("is-snapping");
+      range.value = value;
+      set(value);
+      setTimeout(() => figure.classList.remove("is-snapping"), 500);
+    });
+  });
+
   // Arrastre con mouse o dedo desde el control; el área de capturas queda libre para scrollear.
   const frame = $(".ba__frame", figure);
   const knob = $(".ba__knob", figure);

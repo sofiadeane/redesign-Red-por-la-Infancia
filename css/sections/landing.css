@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(32px, 5vw, 72px);
-  align-items: center;
+  align-items: stretch;
 }
 .hero--split .hero__tags {
   justify-content: flex-start;
@@ -63,10 +63,16 @@
   inherits: true;
   initial-value: 50%;
 }
+/* El comparador toma el alto de la columna de texto del hero */
 .ba {
   margin: 0;
   justify-self: center;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.ba.is-snapping {
+  transition: --pos 0.5s cubic-bezier(0.45, 0, 0.3, 1);
 }
 /* Ventana de navegador: barra superior + área de contenido */
 .ba__chrome {
@@ -88,7 +94,8 @@
 }
 .ba__frame {
   position: relative;
-  aspect-ratio: 16 / 10;
+  flex: 1;
+  min-height: 320px;
   border: 1px solid var(--line);
   border-radius: 0 0 12px 12px;
   overflow: hidden;
@@ -174,9 +181,18 @@
 }
 .ba__tag {
   padding: 3px 11px;
+  border: 0;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 600;
+  transition: translate 0.15s ease;
+}
+.ba__tag:hover {
+  translate: 0 -1px;
+}
+.ba__tag:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
 }
 .ba__tag--before {
   background: var(--ink);
@@ -330,6 +346,12 @@
   .context__grid,
   .decisions {
     grid-template-columns: 1fr;
+  }
+  /* En una columna no hay texto al lado: el visor vuelve a una proporción fija */
+  .ba__frame {
+    flex: none;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
   }
 }
 
