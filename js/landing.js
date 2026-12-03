@@ -45,6 +45,25 @@ function initBeforeAfter() {
     set(range.value);
   });
 
+  // Arrastre con mouse o dedo desde el control; el área de capturas queda libre para scrollear.
+  const frame = $(".ba__frame", figure);
+  const knob = $(".ba__knob", figure);
+  const moveTo = (clientX) => {
+    const rect = frame.getBoundingClientRect();
+    const value = Math.min(100, Math.max(0, ((clientX - rect.left) / rect.width) * 100));
+    range.value = Math.round(value);
+    set(value);
+  };
+  knob.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    figure.classList.remove("is-hinting");
+    knob.setPointerCapture(event.pointerId);
+    moveTo(event.clientX);
+  });
+  knob.addEventListener("pointermove", (event) => {
+    if (knob.hasPointerCapture(event.pointerId)) moveTo(event.clientX);
+  });
+
   // Una pista de movimiento la primera vez que aparece en pantalla.
   if (prefersReducedMotion()) return;
   const observer = new IntersectionObserver(
