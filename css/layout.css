@@ -211,7 +211,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  padding-right: 0.05em;
+  /* background-clip: text solo pinta dentro de la caja; con line-height 0.75 la caja es más baja
+     que el glifo y se cortaban las puntas. El padding agranda la caja y el margen negativo lo
+     compensa para que el layout no se mueva. */
+  padding: 0.18em 0.1em 0.06em 0;
+  margin: -0.18em -0.05em -0.06em 0;
 }
 .stage-hero__title {
   font-family: var(--f-display);
