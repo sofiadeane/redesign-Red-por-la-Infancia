@@ -4,3 +4,8 @@
 # Archivos para borrar a mano
 _to_delete/
 Red-por-la-Infancia/
+
+# Herramientas de prueba: se instalan o se generan, no se suben
+node_modules/
+test-results/
+playwright-report/
