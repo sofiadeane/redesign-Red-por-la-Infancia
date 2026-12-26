@@ -26,7 +26,7 @@ function folderTemplate({ device, color }) {
 function shotTemplate(shot, index) {
   return `
     <button class="shot card" data-index="${index}" style="animation-delay:${index * 40}ms">
-      <span class="shot__img"><img src="${shot.src}" alt="${escapeHtml(shot.title)}" loading="lazy"></span>
+      <span class="shot__img"><img src="${shot.src}" alt="" loading="lazy"></span>
       <span class="shot__body"><p class="shot__title">${escapeHtml(shot.title)}</p></span>
     </button>`;
 }
@@ -40,6 +40,8 @@ function initLightbox(getShots) {
     const shots = getShots();
     current = (index + shots.length) % shots.length;
     const shot = shots[current];
+    // Al redibujar se borra el botón que tenía el foco: se recuerda cuál era para devolvérselo.
+    const step = document.activeElement.dataset.step;
     body.innerHTML = `
       <button class="modal__close" aria-label="Cerrar">×</button>
       <figure>
@@ -51,6 +53,7 @@ function initLightbox(getShots) {
         <span class="modal__count">${current + 1} / ${shots.length}</span>
         <button class="chip" data-step="1">Siguiente →</button>
       </div>`;
+    $(step ? `[data-step="${step}"]` : ".modal__close", body).focus();
   };
 
   modal.addEventListener("click", (event) => {

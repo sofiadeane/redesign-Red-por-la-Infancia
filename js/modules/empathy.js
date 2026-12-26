@@ -160,7 +160,11 @@ export function initEmpathy() {
     const tile = event.target.closest(".emap__tile");
     if (tile) return select(tile.dataset.part, { scroll: true });
     const go = event.target.closest("[data-go]");
-    if (go) select(go.dataset.go);
+    if (!go) return;
+    // Al redibujar se borra el botón que tenía el foco: se lo devuelve al que ocupa su lugar.
+    const position = $$("[data-go]", container).indexOf(go);
+    select(go.dataset.go);
+    $$("[data-go]", container)[position].focus();
   });
 
   show(empathyMaps[0].persona);

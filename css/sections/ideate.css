@@ -198,6 +198,7 @@
   align-items: center;
 }
 .mx__row {
+  position: relative;
   width: 100%;
   border: 0;
   border-top: 1px solid var(--line);
