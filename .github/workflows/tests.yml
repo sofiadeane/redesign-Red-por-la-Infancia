@@ -19,5 +19,5 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts # las librerías no corren nada al instalarse
       - run: npm test
