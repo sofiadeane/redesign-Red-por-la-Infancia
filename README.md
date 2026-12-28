@@ -37,6 +37,7 @@ js/
   utils/                   Helpers de DOM y de animación
 assets/img/                Ilustraciones de personas, capturas de la auditoría y de competidores, favicon
 docs/                      Documentación completa de cada etapa en Markdown, lista para pasar a Notion
+tests/                     Pruebas automáticas (ver "Pruebas")
 ```
 
 Convenciones:
@@ -53,6 +54,31 @@ Como usa módulos ES, el sitio necesita un servidor local (abrir `index.html` co
 python3 -m http.server 8000
 # luego abrí http://localhost:8000
 ```
+
+## Pruebas
+
+Abren el sitio en un Chrome real y comprueban que funcione. Son solo para desarrollo: el sitio no las usa ni necesita un paso de construcción.
+
+Hace falta tener Chrome, Python 3 y [Node.js](https://nodejs.org) 22. La primera vez, instalá las herramientas:
+
+```bash
+npm ci
+```
+
+Después, para correr todas las pruebas:
+
+```bash
+npm test
+```
+
+| Archivo                  | Qué controla                                                                                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/pages.spec.js`    | Las dos páginas abren sin errores de consola, no tienen errores de accesibilidad, no se desplazan hacia los costados de 360 a 2560 px y sus enlaces internos funcionan. |
+| `tests/keyboard.spec.js` | Lo interactivo se puede usar solo con el teclado y se ve dónde está el foco.                                                                                            |
+
+Dos herramientas hacen el trabajo: [Playwright](https://playwright.dev) maneja el navegador y [axe](https://github.com/dequelabs/axe-core) busca errores de accesibilidad. axe encuentra solo una parte de los problemas: no reemplaza probar con personas.
+
+GitHub corre las mismas pruebas en cada push y pull request (`.github/workflows/tests.yml`) y muestra el resultado en la pestaña _Actions_. Si fallan, avisan, pero no frenan la publicación.
 
 ## Cómo actualizar el contenido
 

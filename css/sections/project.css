@@ -167,7 +167,7 @@
   font-style: italic;
   font-size: 28px;
   line-height: 1;
-  color: var(--c);
+  color: var(--ink-2);
 }
 .ahead__item b {
   font-weight: 600;

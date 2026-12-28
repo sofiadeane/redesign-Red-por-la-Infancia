@@ -150,7 +150,7 @@ function initGap() {
       (bar) => `
         <li class="gapbar gapbar--${bar.kind}">
           <span class="gapbar__label">${escapeHtml(bar.label)}${bar.note ? ` <small>${escapeHtml(bar.note)}</small>` : ""}</span>
-          <span class="gapbar__dots" aria-label="${bar.count} de ${TOTAL_COMPETITORS} competidores">
+          <span class="gapbar__dots" role="img" aria-label="${bar.count} de ${TOTAL_COMPETITORS} competidores">
             ${Array.from({ length: TOTAL_COMPETITORS }, (_, i) => `<i class="${i < bar.count ? "is-on" : ""}"></i>`).join("")}
           </span>
           <span class="gapbar__count">${bar.count}/${TOTAL_COMPETITORS}</span>

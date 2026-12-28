@@ -158,7 +158,7 @@
 }
 .tl:not(.tl--done) h3,
 .tl:not(.tl--done) ul {
-  opacity: 0.55;
+  opacity: 0.75;
 }
 .tl__link {
   margin-top: auto;
